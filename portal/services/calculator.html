@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SyOceanic Shipping Cost Calculator</title>
+  <style>
+    /* Basic Reset and Body styling */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f7f7;
+      margin: 0;
+      padding: 20px;
+    }
+    /* Container Card */
+    .calculator-card {
+      max-width: 800px;
+      margin: auto;
+      background: #FFFFFF;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+    }
+    /* Header with logo and title */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .header .logo {
+      max-height: 50px;
+    }
+    .header h1 {
+      font-size: 1.5em;
+      margin: 0;
+    }
+    /* Form layout: two columns on large, one column on small */
+    .form-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .form-grid .column {
+      flex: 1 1 300px;  /* each column flexibly takes at least 300px */
+    }
+    /* Form fields styling */
+    .form-field {
+      margin-bottom: 15px;
+    }
+    .form-field label {
+      display: inline-block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    .form-field input,
+    .form-field select {
+      width: 100%;
+      padding: 8px;
+      font-size: 1em;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    /* Special layout for dimensions group (length, width, height) */
+    .dimensions-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dimensions-group input {
+      /* Flexibly divide three inputs in a row (wrap if narrow) */
+      flex: 1 1 0;
+      /* Optionally, set a min-width to prevent too small inputs: */
+      min-width: 80px;
+    }
+    /* Actions (buttons) section */
+    .actions {
+      text-align: right;
+      margin-top: 10px;
+    }
+    .actions button {
+      /* Gradient style buttons */
+      background: linear-gradient(to right, #36D1DC, #5B86E5);
+      border: none;
+      border-radius: 4px;
+      padding: 10px 16px;
+      font-size: 1em;
+      color: #fff;
+      cursor: pointer;
+    }
+    .actions button:hover {
+      opacity: 0.9;
+    }
+    /* Result display styling */
+    #result {
+      display: none;  /* hidden until a calculation is done */
+      margin-top: 20px;
+    }
+    #result p {
+      font-size: 1.1em;
+      margin: 0;
+    }
+    .cost-badge {
+      display: inline-block;
+      background-color: #36D1DC;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-weight: bold;
+      min-width: 60px;
+      text-align: center;
+    }
+    /* Secondary action buttons (PDF, Email, Export) */
+    .secondary-actions {
+      text-align: right;
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    .secondary-actions button {
+      background: linear-gradient(to right, #36D1DC, #5B86E5);
+      border: none;
+      border-radius: 4px;
+      padding: 8px 14px;
+      font-size: 0.95em;
+      color: #fff;
+      cursor: pointer;
+    }
+    .secondary-actions button:hover {
+      opacity: 0.9;
+    }
+    /* Responsive: stack columns on smaller screens */
+    @media (max-width: 600px) {
+      .form-grid {
+        flex-direction: column;
+      }
+      .form-grid .column {
+        width: 100%;
+      }
+      .actions, .secondary-actions {
+        text-align: center; /* center buttons on small screens for better fit */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator-card">
+    <!-- Header with logo and title -->
+    <div class="header">
+      <img src="../assets/logo/logo.png" alt="SyOceanic Limited Logo" class="logo" />
+      <h1>Shipping Cost Calculator</h1>
+    </div>
+    <!-- Shipping Calculator Form -->
+    <form id="calc-form">
+      <div class="form-grid">
+        <!-- Column 1: Origin, Destination, Method -->
+        <div class="column">
+          <div class="form-field">
+            <label for="origin">Origin Country:</label>
+            <select id="origin" name="origin" required>
+              <optgroup label="Popular">
+                <option value="China">China</option>
+                <option value="Jamaica">Jamaica</option>
+              </optgroup>
+              <optgroup label="Others">
+                <option value="United States">United States</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Canada">Canada</option>
+                <option value="India">India</option>
+                <option value="Germany">Germany</option>
+                <option value="Australia">Australia</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="destination">Destination Country:</label>
+            <select id="destination" name="destination" required>
+              <optgroup label="Popular">
+                <option value="Jamaica">Jamaica</option>
+                <option value="China">China</option>
+              </optgroup>
+              <optgroup label="Others">
+                <option value="United States">United States</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Canada">Canada</option>
+                <option value="India">India</option>
+                <option value="Germany">Germany</option>
+                <option value="Australia">Australia</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="method">Shipping Method:</label>
+            <select id="method" name="method" required>
+              <option value="Sea">Sea</option>
+              <option value="Air">Air</option>
+              <option value="Express">Express</option>
+            </select>
+          </div>
+        </div>
+        <!-- Column 2: Weight and Dimensions -->
+        <div class="column">
+          <div class="form-field">
+            <label for="weight">Actual Weight (kg):</label>
+            <input type="number" id="weight" name="weight" min="0" step="0.01" required />
+          </div>
+          <div class="form-field">
+            <label>Dimensions (cm):</label>
+            <div class="dimensions-group">
+              <input type="number" id="length" name="length" min="0" step="0.1" placeholder="Length" required />
+              <input type="number" id="width" name="width" min="0" step="0.1" placeholder="Width" required />
+              <input type="number" id="height" name="height" min="0" step="0.1" placeholder="Height" required />
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Calculate button -->
+      <div class="actions">
+        <button type="button" id="calculate">Calculate</button>
+      </div>
+    </form>
+    <!-- Result Box (initially hidden) -->
+    <div id="result">
+      <p>Estimated Cost for <span id="result-method"></span> Shipping: 
+        <span id="result-cost" class="cost-badge"></span>
+      </p>
+    </div>
+    <!-- Placeholder action buttons -->
+    <div class="secondary-actions">
+      <button type="button" id="download">Download PDF</button>
+      <button type="button" id="sendEmail">Send to Email</button>
+      <button type="button" id="export">Export</button>
+    </div>
+  </div>
+
+  <script>
+    // Tiered rate structure for each shipping method
+    const rates = {
+      "Sea": [
+        { upTo: 500, rate: 0.50 },        // $0.50 per kg for 0-500 kg
+        { upTo: Infinity, rate: 0.40 }   // $0.40 per kg for any weight above 500 kg
+      ],
+      "Air": [
+        { upTo: 100, rate: 5.00 },       // $5.00 per kg for 0-100 kg
+        { upTo: Infinity, rate: 4.00 }   // $4.00 per kg above 100 kg
+      ],
+      "Express": [
+        { upTo: 20, rate: 8.00 },        // $8.00 per kg for 0-20 kg
+        { upTo: Infinity, rate: 6.00 }   // $6.00 per kg above 20 kg
+      ]
+    };
+
+    const form = document.getElementById('calc-form');
+    const resultSection = document.getElementById('result');
+    const resultMethod = document.getElementById('result-method');
+    const resultCost = document.getElementById('result-cost');
+
+    document.getElementById('calculate').addEventListener('click', function() {
+      // Check form validity (ensures required fields are filled)
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      // Read input values
+      const weight = parseFloat(document.getElementById('weight').value) || 0;
+      const length = parseFloat(document.getElementById('length').value) || 0;
+      const width  = parseFloat(document.getElementById('width').value)  || 0;
+      const height = parseFloat(document.getElementById('height').value) || 0;
+      const method = document.getElementById('method').value;
+
+      // Calculate volumetric weight (Length*Width*Height / 5000)
+      const volumetricWeight = (length * width * height) / 5000;
+      // Determine chargeable weight (greater of actual vs volumetric)
+      const chargeableWeight = (volumetricWeight > weight) ? volumetricWeight : weight;
+
+      // Calculate cost based on tiered rates for the selected method
+      let cost = 0;
+      let prevThreshold = 0;
+      for (const tier of rates[method]) {
+        const threshold = tier.upTo;
+        const rate = tier.rate;
+        if (chargeableWeight > threshold) {
+          // Apply this tier's rate to the segment up to its threshold
+          cost += (threshold - prevThreshold) * rate;
+          prevThreshold = threshold;
+          continue;
+        } else {
+          // Apply this tier's rate to the remaining weight and finish
+          cost += (chargeableWeight - prevThreshold) * rate;
+          break;
+        }
+      }
+
+      // Display the result
+      resultMethod.innerText = method; 
+      resultCost.innerText = "$" + cost.toFixed(2);
+      resultSection.style.display = 'block';
+    });
+
+    // Placeholder button actions
+    document.getElementById('download').addEventListener('click', function() {
+      alert("PDF download feature is coming soon!");
+    });
+    document.getElementById('sendEmail').addEventListener('click', function() {
+      alert("Email feature is coming soon!");
+    });
+    document.getElementById('export').addEventListener('click', function() {
+      alert("Export feature is coming soon!");
+    });
+  </script>
+
+</body>
+</html>

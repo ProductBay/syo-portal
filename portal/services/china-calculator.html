@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SyOceanic Shipping Calculator</title>
+  <link rel="stylesheet" href="../css/global.css" />
+
+
+</head>
+
+<body>
+
+ <header class="site-header">
+  <div class="site-brand">
+    <img class="brand-logo" src="../assets/logo/logo.png" alt="SyOceanic Logo" />
+    <div>
+      <div class="brand-title"></div>
+      <div style="font-size:0.85rem; color:rgba(255,255,255,0.9)">
+        Shipping Calculator
+      </div>
+    </div>
+  </div>
+
+  <nav class="primary">
+    <a href="../index.html">Home</a>
+    <a href="../services/china-shipping.html">China Shipping</a>
+    <a href="../services/china-preorder.html">Preorder</a>
+    <a href="../services/china-tracking.html">Track</a>
+    <a href="../services/china-calculator.html" class="active">Calculator</a>
+    <a href="../services/auction-warehouse.html">Auction Warehouse</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+</header>
+
+
+  <!-- HERO -->
+  <main class="hero">
+    <div class="hero-left">
+      <h1>Calculate Shipping Costs — Fast & Transparent</h1>
+      <p>Get instant estimates for shipping from China to Jamaica. Our calculator uses weight, dimensions and freight class to give clear pricing before you buy.</p>
+
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="scrollToCalculator()">Start Calculation</button>
+        <button class="btn-ghost" onclick="window.location.href='/services/china-shipping.html'">Learn More</button>
+      </div>
+    </div>
+
+    <div style="width:360px;">
+      <div class="info-card">
+        <h4 style="margin:0;color:var(--ocean)">Fast Estimates</h4>
+        <p style="margin:0;color:var(--muted)">View Air & Sea estimate ranges for budgeting.</p>
+      </div>
+
+      <div class="info-card" style="margin-top:12px;">
+        <h4 style="margin:0;color:var(--ocean)">Clear Fees</h4>
+        <p style="margin:0;color:var(--muted)">Transparent chargeable weight + handling clarity.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- INFO -->
+  <div class="container">
+    <div class="cards">
+      <div class="info-card">
+        <strong>How it works</strong>
+        <p>Buy items, ship to our China warehouse, we consolidate, ship, clear customs and you pick up or get delivery.</p>
+      </div>
+      <div class="info-card">
+        <strong>Why SyOceanic?</strong>
+        <p>Transparent pricing, reliable partners, proven logistics in Jamaica and China.</p>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <section style="margin-top:22px">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq">
+        <div class="faq-item">
+          <h3>What items can I ship?</h3>
+          <p>Most consumer goods. Special handling needed for restricted cargo like lithium, chemicals, etc.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How are costs calculated?</h3>
+          <p>By comparing actual weight vs volumetric weight (L×W×H / 5000). The higher value is the chargeable weight.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How long does shipping take?</h3>
+          <p>Air: 7–14 days. Sea: 4–8 weeks. Express available depending on supplier.</p>
+        </div>
+      </div>
+    </section>
+
+  <!-- Shipping Calculator Section -->
+<section id="shipping-calculator">
+  <div class="syo-calculator">
+    <h2>Shipping Cost Calculator</h2>
+    <form id="syoCalcForm">
+      <div class="form-group">
+        <label for="origin">Origin Country</label>
+        <select id="origin" required>
+          <option value="" disabled selected>Select Origin</option>
+          <option value="CN">China</option>
+          <option value="US">United States</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="destination">Destination Country</label>
+        <select id="destination" required>
+          <option value="" disabled selected>Select Destination</option>
+          <option value="JM">Jamaica</option>
+          <option value="US">United States</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="weight">Weight (kg)</label>
+        <input type="number" id="weight" step="0.1" required />
+      </div>
+      <div class="form-group">
+        <label>Dimensions (cm)</label>
+        <div class="form-inline">
+          <input type="number" id="length" placeholder="L" required />
+          <input type="number" id="width" placeholder="W" required />
+          <input type="number" id="height" placeholder="H" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="method">Shipping Method</label>
+        <select id="method" required>
+          <option value="" disabled selected>Select Method</option>
+          <option value="sea">Sea</option>
+          <option value="air">Air</option>
+          <option value="express">Express</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button type="submit">Calculate</button>
+      </div>
+    </form>
+    <div id="syoResult" class="result"></div>
+    <div class="actions">
+      <button onclick="alert('PDF download not implemented.')">Download PDF</button>
+      <button onclick="alert('Email not implemented.')">Send to Email</button>
+      <button onclick="alert('Export not implemented.')">Export</button>
+    </div>
+  </div>
+</section>
+
+
+      <!-- React mount point -->
+      <div id="chinaCalc"></div>
+    </section>
+  </div>
+
+<div class="contact-strip-float">
+  <a href="https://wa.me/18765947320" class="cs-btn" target="_blank" title="WhatsApp Us">💬</a>
+  <a href="tel:+18765947320" class="cs-btn" title="Call Us">📞</a>
+  <a href="mailto:support@syoceanic.com" class="cs-btn" title="Email Us">✉</a>
+</div>
+
+
+  <!-- JS: FAQ + CTA -->
+  <script>
+    function scrollToCalculator(){
+      const el = document.getElementById('chinaCalc');
+      if(el) el.scrollIntoView({behavior:'smooth'});
+    }
+
+    document.addEventListener('click', function(e){
+      if(e.target.matches('.faq-item h3')){
+        const p = e.target.nextElementSibling;
+        p.style.display = p.style.display === 'block' ? 'none' : 'block';
+      }
+    });
+  </script>
+<script>
+  const syoRates = { sea: 1.2, air: 6.5, express: 12.0 };
+  const syoDivisors = { sea: 1000, air: 6000, express: 5000 };
+  document.getElementById('syoCalcForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const weight = parseFloat(document.getElementById('weight').value);
+    const length = parseFloat(document.getElementById('length').value);
+    const width  = parseFloat(document.getElementById('width').value);
+    const height = parseFloat(document.getElementById('height').value);
+    const method = document.getElementById('method').value;
+    const divisor = syoDivisors[method] || 5000;
+    const volWeight = (length * width * height) / divisor;
+    const chargeable = Math.max(weight, volWeight);
+    const rate = syoRates[method] || 0;
+    const cost = (chargeable * rate).toFixed(2);
+    const resultText = `Chargeable Weight: ${chargeable.toFixed(1)} kg — Estimated Cost: $${cost}`;
+    document.getElementById('syoResult').textContent = resultText;
+  });
+</script>
+
+  <!-- Vite React Bundle -->
+  <script type="module" src="/src/main.jsx"></script>
+  <!-- FOOTER -->
+  <footer class="site-foot">
+    <p>© 2025 <strong>SyOceanic Limited</strong> — Shipping & Logistics.</p>
+  </footer>
+</body>
+</html>
